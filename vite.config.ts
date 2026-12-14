@@ -4,6 +4,8 @@ import {defineConfig} from 'vite-plus';
 // We also use it for `typecheck.include`.
 const testFileMatch = ['**/*.{test,spec}.?(c|m)[jt]s?(x)'];
 
+const treeShakingBuild = '@e-cline/js_env-example-tree-shaking#build';
+
 export default defineConfig({
   run: {
     tasks: {
@@ -20,11 +22,14 @@ export default defineConfig({
         command: 'rm -rf ./dist',
         cache: false,
       },
+      // The test tasks build the examples first: their tests read the bundle.
       test: {
         command: 'vp test run',
+        dependsOn: [treeShakingBuild],
       },
       'test:watch': {
         command: 'vp test watch',
+        dependsOn: [treeShakingBuild],
         cache: false,
       },
       typecheck: {
@@ -82,7 +87,7 @@ export default defineConfig({
     ],
   },
   lint: {
-    ignorePatterns: ['dist/**'],
+    ignorePatterns: ['**/dist/**'],
     options: {
       typeAware: true,
       typeCheck: true,
