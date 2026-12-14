@@ -7,7 +7,7 @@ allowBuilds:
 # Vite+ ships its own Vite build. Without the override, anything that depends
 # on `vite` pulls in a second, upstream copy.
 overrides:
-  vite: npm:@voidzero-dev/vite-plus-core@0.2.9
+  vite: npm:@voidzero-dev/vite-plus-core@1.2.0
 peerDependencyRules:
   allowAny:
     - vite

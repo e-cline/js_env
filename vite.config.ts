@@ -45,9 +45,7 @@ export default defineConfig({
   pack: {
     entry: ['src/**/*.ts', '!src/**/*.test.*'],
     format: ['es'],
-    dts: {
-      tsgo: true,
-    },
+    dts: true,
     minify: false,
     unbundle: true,
     deps: {neverBundle: true},
