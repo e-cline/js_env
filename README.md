@@ -63,9 +63,13 @@ This repository uses [Vite+](https://viteplus.dev) (`vp`) and pnpm.
 ```bash
 vp install
 vp run build      # type-check, then bundle src/ into dist/
-vp run test
+vp run test       # also builds and tests the examples
 vp run check      # format and lint
 ```
+
+[`examples/tree-shaking`](examples/tree-shaking) is a consumer of the built package. Its tests
+bundle it twice and check that the development-only code is gone from the production output and kept
+in the development one.
 
 ## Releasing
 
