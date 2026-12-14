@@ -26,8 +26,8 @@ those automatically based on the build mode. Since the value each file exports i
 (`true`/`false`), a bundler's dead-code elimination can then fold away an `if (IS_DEV) {...}` branch
 entirely in a production build, rather than checking a boolean at runtime.
 
-When neither condition is active -- plain Node, unless it's started with `--conditions=development`
--- the `"default"` entry resolves to the production file.
+When neither condition is active -- plain Node, unless it's started with
+`--conditions=development` -- the `"default"` entry resolves to the production file.
 
 The same two files also export `env`, typed `'dev' | 'prod'`, for code that wants a single value to
 `switch` on rather than two booleans. Like the booleans, each file gives it a literal value (`'dev'`
@@ -39,8 +39,8 @@ Export conditions in `package.json`:
 
 - [Conditional exports](https://nodejs.org/api/packages.html#conditional-exports) -- Node's
   reference for the `exports` field and how conditions are matched, in order.
-- [Community conditions definitions](https://nodejs.org/api/packages.html#community-conditions-definitions)
-  -- where `"development"` and `"production"` are defined, alongside `"types"` and `"browser"`.
+- [Community conditions definitions](https://nodejs.org/api/packages.html#community-conditions-definitions) --
+  where `"development"` and `"production"` are defined, alongside `"types"` and `"browser"`.
 - [`--conditions`](https://nodejs.org/api/cli.html#-c-condition---conditionscondition) -- the Node
   flag for activating a custom condition at runtime.
 
@@ -53,8 +53,8 @@ How bundlers handle them:
   conditions webpack sets, including `"development"`/`"production"` from `mode`.
 - [esbuild: Conditions](https://esbuild.github.io/api/#conditions) -- how esbuild picks conditions,
   and the `--conditions` option for adding more.
-- [Rollup: `exportConditions`](https://github.com/rollup/plugins/tree/master/packages/node-resolve#exportconditions)
-  -- the `@rollup/plugin-node-resolve` option for the same thing.
+- [Rollup: `exportConditions`](https://github.com/rollup/plugins/tree/master/packages/node-resolve#exportconditions) --
+  the `@rollup/plugin-node-resolve` option for the same thing.
 
 ## Development
 
