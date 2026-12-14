@@ -1,0 +1,12 @@
+{
+  "name": "@e-cline/js_env-example-tree-shaking",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vp dev"
+  },
+  "dependencies": {
+    "@e-cline/js_env": "workspace:*"
+  }
+}
